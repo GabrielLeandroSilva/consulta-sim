@@ -1,5 +1,7 @@
 # ConsultaSim
 
+[![CI](https://github.com/GabrielLeandroSilva/consulta-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielLeandroSilva/consulta-sim/actions/workflows/ci.yml)
+
 > Controle seus gastos no supermercado em tempo real — sem surpresas no caixa.
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
@@ -210,6 +212,18 @@ model Item {
   sessao        Sessao   @relation(...)
 }
 ```
+
+---
+
+## Qualidade e testes
+
+```bash
+npm run lint   # ESLint
+npm test       # Vitest — parser de NFC-e e métricas do histórico (lib/nfce.ts, lib/historico.ts)
+npm run build  # build de produção (next build --webpack)
+```
+
+O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda lint, testes e build em cada push/PR para `main` (Node 22), com variáveis de ambiente fictícias — nenhum segredo real e nenhuma conexão com banco/serviços externos.
 
 ---
 

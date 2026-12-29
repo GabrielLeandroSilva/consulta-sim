@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, testes e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+
+    env:
+      # Valores fictícios: o build não conecta no banco nem na API de IA
+      DATABASE_URL: "file:./prisma/dev.db"
+      DATABASE_URL_PROD: "postgresql://ci:ci@localhost:5432/consultasim"
+      AUTH_SECRET: "ci-dummy-secret-not-real-000000000000"
+      AUTH_GOOGLE_ID: "ci-dummy.apps.googleusercontent.com"
+      AUTH_GOOGLE_SECRET: "ci-dummy-google-secret"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Testes
+        run: npm test
+
+      - name: Build
+        run: npm run build

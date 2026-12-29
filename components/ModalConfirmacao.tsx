@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AlertTriangle } from "lucide-react";
 
@@ -19,13 +19,13 @@ export function ModalConfirmacao({
     onCancelar,
     onConfirmar,
 }: ModalConfirmacaoProps) {
-    const [mounted, setMounted] = useState(false);
+    // false no servidor/hidratação, true no cliente — evita portal antes da hidratação
+    const mounted = useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false
+    );
 
-    useEffect(() => {
-        setMounted(true);
-        return () => setMounted(false);
-    }, []);
-    
     if (!mounted) return null;
 
 
